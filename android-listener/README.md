@@ -30,6 +30,10 @@ ini jalur alternatif karena merchant perorangan tidak mendapat callback resmi da
   `/api/auth/auto-login`).
 - Nominal diambil otomatis (`Rp75.000` → `75000`; `Rp 1.250.000,00` → `1250000`).
 - Kirim ke server dengan token akun, ulang otomatis sampai 5 kali bila gagal.
+- **Layanan 24 jam**: foreground service dengan notifikasi tetap, partial wake lock saat
+  memproses notifikasi, dan auto-start setelah HP reboot, agar listener tetap berjalan
+  walau app ditutup dan layar sleep.
+- Tombol **Matikan Optimasi Baterai** untuk meminta pengecualian Doze/baterai.
 - Tanpa dependensi pihak ketiga; hanya Android SDK standar.
 
 ## Build APK

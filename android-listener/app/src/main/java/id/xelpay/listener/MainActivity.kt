@@ -2,13 +2,16 @@ package id.xelpay.listener
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.PowerManager
+import android.provider.Settings
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
-import android.net.Uri
 import android.os.Bundle
-import android.provider.Settings
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -43,6 +46,8 @@ class MainActivity : Activity() {
     private lateinit var tvListenerStatus: TextView
     private lateinit var btnAccess: Button
     private lateinit var btnTest: Button
+    private lateinit var btnKeepAlive: Button
+    private lateinit var btnBattery: Button
 
     // Tab Pengaturan
     private lateinit var etUrlSettings: EditText
@@ -77,6 +82,8 @@ class MainActivity : Activity() {
         tvListenerStatus = findViewById(R.id.tvListenerStatus)
         btnAccess = findViewById(R.id.btnAccess)
         btnTest = findViewById(R.id.btnTest)
+        btnKeepAlive = findViewById(R.id.btnKeepAlive)
+        btnBattery = findViewById(R.id.btnBattery)
 
         etUrlSettings = findViewById(R.id.etUrlSettings)
         etEmailSettings = findViewById(R.id.etEmailSettings)
@@ -103,16 +110,24 @@ class MainActivity : Activity() {
         btnOpenWeb.setOnClickListener { openWeb() }
         btnAccess.setOnClickListener { openNotificationAccess() }
         btnTest.setOnClickListener { sendTest() }
+        btnKeepAlive.setOnClickListener { startKeepAlive() }
+        btnBattery.setOnClickListener { requestBatteryOptimization() }
         btnSaveSettings.setOnClickListener { saveSettings() }
         btnLogout.setOnClickListener { confirmLogout() }
 
-        if (savedToken.isEmpty()) showLogin() else showApp()
+        requestNotificationPermissionIfNeeded()
+        if (savedToken.isEmpty()) showLogin() else {
+            showApp()
+            KeepAliveService.start(this)
+        }
     }
 
     override fun onResume() {
         super.onResume()
         if (::appRoot.isInitialized && appRoot.visibility == View.VISIBLE) {
             refreshListenerStatus()
+            val token = ListenerApi.token(this)
+            if (token.isNotEmpty()) KeepAliveService.start(this)
         }
     }
 
@@ -196,6 +211,7 @@ class MainActivity : Activity() {
                     etPassword.setText("")
                     Toast.makeText(this, "Login berhasil.", Toast.LENGTH_SHORT).show()
                     showApp()
+                    KeepAliveService.start(this)
                 } else {
                     Toast.makeText(this, "Login gagal: ${result.message}", Toast.LENGTH_LONG).show()
                 }
@@ -272,7 +288,54 @@ class MainActivity : Activity() {
         val access = if (hasNotificationAccess()) "AKTIF" else "BELUM AKTIF"
         val url = ListenerApi.baseUrl(this).ifEmpty { "(belum diatur)" }
         val token = if (ListenerApi.token(this).isEmpty()) "(belum diatur)" else "terisi"
-        tvListenerStatus.text = "Akses notifikasi: $access\nURL server: $url\nToken: $token"
+        val keepAlive = if (KeepAliveService.isRunning(this)) "aktif" else "tidak aktif"
+        val battery = if (isBatteryOptimizationIgnored()) "dimatikan" else "aktif"
+        tvListenerStatus.text = "Akses notifikasi: $access\nLayanan 24 jam: $keepAlive\nOptimasi baterai: $battery\nURL server: $url\nToken: $token"
+    }
+
+    private fun startKeepAlive() {
+        KeepAliveService.start(this)
+        Toast.makeText(this, "Layanan 24 jam dijalankan.", Toast.LENGTH_SHORT).show()
+        refreshListenerStatus()
+    }
+
+    private fun isBatteryOptimizationIgnored(): Boolean {
+        return try {
+            val pm = getSystemService(PowerManager::class.java)
+            pm.isIgnoringBatteryOptimizations(packageName)
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun requestBatteryOptimization() {
+        try {
+            if (isBatteryOptimizationIgnored()) {
+                Toast.makeText(this, "Optimasi baterai sudah dimatikan.", Toast.LENGTH_SHORT).show()
+                return
+            }
+            val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                data = Uri.parse("package:$packageName")
+            }
+            startActivity(intent)
+        } catch (e: Exception) {
+            try {
+                startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+            } catch (_: Exception) {
+                Toast.makeText(this, "Tidak bisa membuka pengaturan baterai.", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                try {
+                    requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1001)
+                } catch (_: Exception) {
+                }
+            }
+        }
     }
 
     private fun openNotificationAccess() {

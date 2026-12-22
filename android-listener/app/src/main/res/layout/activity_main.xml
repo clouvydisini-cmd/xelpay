@@ -224,18 +224,34 @@
                         android:text="Aktifkan Akses Notifikasi"
                         android:textColor="#FFFFFF" />
 
-                    <Button
+                                        <Button
                         android:id="@+id/btnTest"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="Kirim Tes ke Server" />
 
+                    <Button
+                        android:id="@+id/btnKeepAlive"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:backgroundTint="#059669"
+                        android:text="Jalankan Layanan 24 Jam"
+                        android:textColor="#FFFFFF" />
+
+                    <Button
+                        android:id="@+id/btnBattery"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Matikan Optimasi Baterai" />
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:text="Catatan:\n• App membaca semua notifikasi yang mengandung kata pembayaran, qris, dan diterima.\n• Biarkan app berjalan di HP yang menerima notifikasi pembayaran.\n• Jangan matikan notifikasi pembayaran.\n• Nonaktifkan optimasi baterai bila notifikasi sering terlambat."
+                        android:text="Catatan:\n• App membaca semua notifikasi yang mengandung kata pembayaran, qris, dan diterima.\n• Biarkan app berjalan di HP yang menerima notifikasi pembayaran.\n• Jangan matikan notifikasi pembayaran.\n• Aktifkan layanan 24 jam dan matikan optimasi baterai agar notifikasi tidak terlambat saat layar sleep.\n• Layanan 24 jam tetap berjalan walau app ditutup." 
                         android:textColor="#5B7894"
                         android:textSize="12sp" />
                 </LinearLayout>

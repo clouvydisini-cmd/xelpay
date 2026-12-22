@@ -1,6 +1,8 @@
 package id.xelpay.listener
 
 import android.app.Notification
+import android.content.Context
+import android.os.PowerManager
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import java.util.concurrent.Executors
@@ -9,6 +11,9 @@ import java.util.concurrent.Executors
  * Membaca SEMUA notifikasi yang masuk, lalu memfilter berdasarkan isi teksnya.
  * Hanya notifikasi yang mengandung kata "pembayaran", "qris", dan "diterima"
  * (case-insensitive) yang diproses, lalu dikirim ke XelPay.
+ *
+ * Dijalankan sebagai layanan yang diikat sistem; KeepAliveService menjaga
+ * proses tetap hidup 24 jam (walau app ditutup / layar sleep).
  */
 class PaymentNotificationListener : NotificationListenerService() {
     private val executor = Executors.newSingleThreadExecutor()
@@ -33,6 +38,41 @@ class PaymentNotificationListener : NotificationListenerService() {
             if (!Regex("^[0-9]+$").matches(raw)) return null
             return raw.toLongOrNull()?.takeIf { it in 1..99_999_999_999L }
         }
+
+        private var wakeLock: PowerManager.WakeLock? = null
+
+        /** Jaga CPU tetap aktif saat memproses/mengirim notifikasi (layar sleep). */
+        fun acquireWakeLock(context: Context) {
+            if (wakeLock?.isHeld == true) return
+            val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
+            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "XelPay::ListenerWakeLock").apply {
+                setReferenceCounted(false)
+                try { acquire(60_000L) } catch (_: Exception) { }
+            }
+        }
+
+        fun releaseWakeLock() {
+            try {
+                if (wakeLock?.isHeld == true) wakeLock?.release()
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        try {
+            KeepAliveService.start(applicationContext)
+        } catch (_: Exception) {
+        }
+    }
+
+    override fun onListenerConnected() {
+        super.onListenerConnected()
+        try {
+            KeepAliveService.start(applicationContext)
+        } catch (_: Exception) {
+        }
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
@@ -51,7 +91,14 @@ class PaymentNotificationListener : NotificationListenerService() {
         val amount = parseAmount("${title ?: ""} $body") ?: return
         val postedAt = sbn.postTime
 
-        executor.execute { sendWithRetry(pkg, title, body, amount, postedAt) }
+        acquireWakeLock(applicationContext)
+        executor.execute {
+            try {
+                sendWithRetry(pkg, title, body, amount, postedAt)
+            } finally {
+                releaseWakeLock()
+            }
+        }
     }
 
     private fun sendWithRetry(pkg: String, title: String?, text: String, amount: Long, postedAt: Long) {
