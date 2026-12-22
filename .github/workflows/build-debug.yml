@@ -90,7 +90,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${{ steps.ver.outputs.tag }}" \
-            "android-listener/app/build/outputs/apk/debug/app-debug.apk#app-debug.apk" \
+            "android-listener/app/build/outputs/apk/debug/app-debug.apk#xelpay-listener.apk" \
             --repo "$GITHUB_REPOSITORY" \
             --title "XelPay Listener ${{ steps.ver.outputs.tag }}" \
             --generate-notes

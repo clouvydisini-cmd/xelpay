@@ -1359,3 +1359,140 @@ textarea {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- Polish tampilan ---------- */
+
+.btn {
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease, opacity 0.15s;
+}
+
+.btn:focus-visible,
+.theme-toggle:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.32);
+}
+
+[data-theme='dark'] .btn-primary {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
+}
+
+[data-theme='dark'] .btn-primary:hover {
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+}
+
+.btn-ghost:hover {
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+}
+
+.card,
+.card-flat,
+.step,
+.menu-item,
+.item,
+.stat-card {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card {
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+}
+
+.menu-item:hover,
+.item:hover,
+.card-flat:hover {
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.1);
+}
+
+.menu-item:active,
+.item:active {
+  transform: scale(0.995);
+}
+
+.hero h1 {
+  letter-spacing: -0.03em;
+}
+
+.hero .eyebrow {
+  border: 1px solid color-mix(in srgb, var(--sky) 30%, transparent);
+}
+
+.hero-cta .btn {
+  flex: 1 1 auto;
+}
+
+.hero-cta .btn-ghost {
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.price-card.featured {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--sky-soft) 70%, var(--surface)) 0%, var(--surface) 38%);
+}
+
+.price-card.featured .price {
+  color: var(--primary);
+}
+
+.price-card li::before {
+  content: '✓';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sky-soft);
+  font-size: 0.7rem;
+  margin-right: 8px;
+}
+
+.step .num {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+}
+
+.section-soft {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-soft) 80%, var(--bg)) 0%, var(--bg-soft) 100%);
+}
+
+.site-footer {
+  background: var(--surface);
+}
+
+.bottom-nav {
+  box-shadow: 0 -6px 20px rgba(2, 132, 199, 0.08);
+}
+
+.app-header {
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+
+.stat-card.compact {
+  background:
+    linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--surface-2) 60%, var(--surface)) 100%);
+}
+
+.back-link {
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.back-link:hover {
+  color: var(--primary);
+}

@@ -176,7 +176,7 @@ class MainActivity : Activity() {
     private fun styleNav(view: TextView, active: Boolean, activeColor: Int, normalColor: Int, activeBg: Int, transparent: Int) {
         view.setTextColor(if (active) activeColor else normalColor)
         view.setTypeface(null, if (active) Typeface.BOLD else Typeface.NORMAL)
-        view.setBackgroundColor(if (active) activeBg else transparent)
+        view.setBackgroundResource(if (active) R.drawable.bg_nav_active else 0)
     }
 
     /* ---------- Login & akun ---------- */
