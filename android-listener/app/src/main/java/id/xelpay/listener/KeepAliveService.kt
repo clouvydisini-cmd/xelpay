@@ -6,18 +6,29 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
 import android.content.ComponentName
-import android.service.notification.NotificationListenerService
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
+import android.service.notification.NotificationListenerService
 
 /**
  * Layanan latar depan (foreground) yang menjaga proses listener tetap hidup
  * 24 jam, termasuk saat app ditutup dan layar HP dimatikan (sleep/doze).
- * Juga meminta sistem mengikat ulang NotificationListenerService setelah reboot.
+ * Notifikasi layanan bersifat permanen (tidak bisa dihapus / clear all) dan
+ * otomatis muncul lagi bila hilang.
  */
 class KeepAliveService : Service() {
+
+    private val handler = Handler(Looper.getMainLooper())
+    private val watchdog = object : Runnable {
+        override fun run() {
+            ensureNotificationVisible()
+            handler.postDelayed(this, 1000L)
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -32,6 +43,7 @@ class KeepAliveService : Service() {
             )
         } catch (_: Exception) {
         }
+        handler.post(watchdog)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -42,8 +54,20 @@ class KeepAliveService : Service() {
         return START_STICKY
     }
 
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        // App disapu dari recent apps: jaga layanan tetap hidup.
+        try {
+            startForeground(NOTIF_ID, buildNotification())
+        } catch (_: Exception) {
+        }
+        handler.removeCallbacks(watchdog)
+        handler.postDelayed(watchdog, 500L)
+    }
+
     override fun onDestroy() {
         super.onDestroy()
+        handler.removeCallbacks(watchdog)
         // Coba hidupkan lagi bila sistem mematikan layanan.
         try {
             val i = Intent(this, KeepAliveService::class.java)
@@ -57,6 +81,22 @@ class KeepAliveService : Service() {
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    /** Pasang ulang notifikasi permanen bila dihapus manual atau oleh "hapus semua". */
+    private fun ensureNotificationVisible() {
+        try {
+            val nm = getSystemService(NotificationManager::class.java) ?: return
+            val exists = nm.activeNotifications.any {
+                it.id == NOTIF_ID && it.packageName == packageName
+            }
+            if (!exists) {
+                val notif = buildNotification()
+                startForeground(NOTIF_ID, notif)
+                nm.notify(NOTIF_ID, notif)
+            }
+        } catch (_: Exception) {
+        }
+    }
 
     private fun createChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -85,13 +125,20 @@ class KeepAliveService : Service() {
             @Suppress("DEPRECATION")
             Notification.Builder(this)
         }
-        return builder
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
+        }
+        val notif = builder
             .setContentTitle("XelPay Listener aktif")
             .setContentText("Mendengarkan notifikasi pembayaran 24 jam")
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentIntent(pi)
+            .setCategory(Notification.CATEGORY_SERVICE)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setOngoing(true)
             .build()
+        notif.flags = notif.flags or Notification.FLAG_NO_CLEAR
+        return notif
     }
 
     companion object {
@@ -112,7 +159,6 @@ class KeepAliveService : Service() {
         }
 
         fun isRunning(context: Context): Boolean {
-            // Heuristik sederhana: cek notifikasi aktif.
             return try {
                 val nm = context.getSystemService(NotificationManager::class.java)
                 nm.activeNotifications.any { it.id == NOTIF_ID }
