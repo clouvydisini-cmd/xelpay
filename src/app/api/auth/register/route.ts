@@ -3,7 +3,6 @@ import { fail, ok, readJson } from '@/lib/http';
 import { hashPassword, randomKey, randomToken } from '@/lib/password';
 import { accountPayload } from '@/lib/account';
 import { setSessionCookie } from '@/lib/auth';
-import type { ResultSetHeader } from 'mysql2';
 import type { UserRow } from '@/lib/models';
 
 export async function POST(req: Request) {
@@ -27,9 +26,9 @@ export async function POST(req: Request) {
     return fail('Email sudah terdaftar. Silakan masuk.', 409);
   }
 
-  const res = await db<ResultSetHeader>(
+  const res = await db(
     `INSERT INTO users (email, password_hash, name, role, status, webhook_secret, api_key, listener_token, expiry_minutes, created_at)
-     VALUES (?, ?, ?, 'merchant', 'inactive', ?, ?, ?, 15, ?)`,
+     VALUES (?, ?, ?, 'merchant', 'inactive', ?, ?, ?, 15, ?) RETURNING id`,
     [
       email,
       hashPassword(password),
@@ -41,7 +40,7 @@ export async function POST(req: Request) {
     ]
   );
 
-  const rows = await db<UserRow[]>('SELECT * FROM users WHERE id = ? LIMIT 1', [res.insertId]);
+  const rows = await db<UserRow[]>('SELECT * FROM users WHERE id = ? LIMIT 1', [res?.[0]?.id ?? res?.id]);
   const user = rows[0];
   if (!user) return fail('Gagal membuat akun.', 500);
 

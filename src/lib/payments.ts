@@ -1,4 +1,3 @@
-import type { ResultSetHeader } from 'mysql2';
 import { db } from './db';
 import { accountSummary } from './account';
 import { dispatchWebhook } from './webhook';
@@ -31,11 +30,11 @@ async function ownerOf(userId: number): Promise<UserRow | null> {
 }
 
 async function expireOne(payment: PaymentRow): Promise<void> {
-  const res = await db<ResultSetHeader>(
+  const res = await db(
     "UPDATE payments SET status = 'expired' WHERE id = ? AND status = 'pending'",
     [payment.id]
   );
-  if (res.affectedRows !== 1) return;
+  if (res.rowCount !== 1) return;
   const [updated, owner] = await Promise.all([getPayment(payment.id), ownerOf(payment.user_id)]);
   if (updated && owner) await dispatchWebhook(owner, 'payment.expired', updated);
 }
@@ -211,12 +210,12 @@ export async function createPayment(
 
 /** Ubah status menjadi paid lalu kirim webhook. Mengembalikan null bila status tidak berubah. */
 async function setPaid(id: string, via: 'manual' | 'listener'): Promise<PaymentRow | null> {
-  const res = await db<ResultSetHeader>(
+  const res = await db(
     "UPDATE payments SET status = 'paid', paid_at = ?, paid_via = ? WHERE id = ? AND status IN ('pending', 'expired')",
     [new Date(), via, id]
   );
   const updated = await getPayment(id);
-  if (res.affectedRows === 1 && updated) {
+  if (res.rowCount === 1 && updated) {
     const owner = await ownerOf(updated.user_id);
     if (owner) await dispatchWebhook(owner, 'payment.paid', updated);
   }
@@ -257,12 +256,12 @@ export async function cancelPayment(user: UserRow, id: string): Promise<ActionRe
     return { status: 409, body: { error: 'Pembayaran sudah lunas, tidak bisa dibatalkan.' } };
   }
 
-  const res = await db<ResultSetHeader>(
+  const res = await db(
     "UPDATE payments SET status = 'canceled' WHERE id = ? AND status IN ('pending', 'expired')",
     [current.id]
   );
   const updated = await getPayment(current.id);
-  if (res.affectedRows === 1 && updated) {
+  if (res.rowCount === 1 && updated) {
     const owner = await ownerOf(updated.user_id);
     if (owner) await dispatchWebhook(owner, 'payment.canceled', updated);
   }

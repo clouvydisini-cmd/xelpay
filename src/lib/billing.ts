@@ -1,4 +1,3 @@
-import type { ResultSetHeader } from 'mysql2';
 import { db } from './db';
 import { getPlan } from './account';
 import { toDynamic } from './qris';
@@ -143,11 +142,11 @@ export async function confirmSubscription(id: string, via: 'admin' | 'listener')
   const plan = await getPlan(sub.plan_code);
   if (!plan) return { status: 422, body: { error: 'Paket pada invoice tidak ditemukan.' } };
 
-  const res = await db<ResultSetHeader>(
+  const res = await db(
     "UPDATE subscriptions SET status = 'paid', paid_at = ?, confirmed_by = ? WHERE id = ? AND status IN ('pending', 'expired')",
     [new Date(), via, id]
   );
-  if (res.affectedRows !== 1) {
+  if (res.rowCount !== 1) {
     const fresh = await getSubscription(id);
     return { status: 200, body: { ok: true, invoice: fresh ? publicSubscription(fresh) : null } };
   }

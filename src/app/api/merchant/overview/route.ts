@@ -36,8 +36,8 @@ export async function GET() {
     { total: number; paid_count: number | null; pending_count: number | null; paid_amount: number | string | null }[]
   >(
     `SELECT COUNT(*) AS total,
-            SUM(status = 'paid') AS paid_count,
-            SUM(status = 'pending') AS pending_count,
+            SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS paid_count,
+            SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending_count,
             COALESCE(SUM(CASE WHEN status = 'paid' THEN amount ELSE 0 END), 0) AS paid_amount
        FROM payments WHERE user_id = ?`,
     [user.id]

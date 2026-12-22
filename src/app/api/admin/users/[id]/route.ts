@@ -1,4 +1,3 @@
-import type { ResultSetHeader } from 'mysql2';
 import { getSessionUser } from '@/lib/auth';
 import { accountSummary, getPlan } from '@/lib/account';
 import { db } from '@/lib/db';
@@ -77,7 +76,7 @@ export async function PUT(req: Request, ctx: { params: Promise<{ id: string }> }
   if (sets.length === 0) return fail('Tidak ada perubahan yang dikirim.', 422);
 
   params.push(userId);
-  await db<ResultSetHeader>(`UPDATE users SET ${sets.join(', ')} WHERE id = ?`, params);
+  await db(`UPDATE users SET ${sets.join(', ')} WHERE id = ?`, params);
 
   const fresh = await db<UserRow[]>('SELECT * FROM users WHERE id = ? LIMIT 1', [userId]);
   const updated = fresh[0];
