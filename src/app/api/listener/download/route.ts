@@ -1,13 +1,10 @@
 import { getSessionUser } from '@/lib/auth';
-import { db } from '@/lib/db';
-import { fail, ok } from '@/lib/http';
-
-const KEY = 'listener_download_url';
+import { ok, fail } from '@/lib/http';
+import { APK_LATEST_RELEASE_URL } from '@/lib/release';
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return fail('Belum masuk.', 401);
 
-  const rows = await db<{ value: string }[]>('SELECT value FROM app_settings WHERE key = ? LIMIT 1', [KEY]);
-  return ok({ url: rows[0]?.value || '' });
+  return ok({ url: APK_LATEST_RELEASE_URL });
 }

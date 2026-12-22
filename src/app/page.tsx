@@ -5,6 +5,7 @@ import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import Logo from '@/components/Logo';
 import { rupiah } from '@/lib/format';
+import { APK_LATEST_RELEASE_URL } from '@/lib/release';
 
 interface Plan {
   code: string;
@@ -46,6 +47,9 @@ export default function HomePage() {
             <Link href="/docs" className="btn btn-ghost btn-lg">
               Dokumentasi
             </Link>
+            <a href={APK_LATEST_RELEASE_URL} target="_blank" rel="noreferrer" className="btn btn-ghost btn-lg">
+              Download APK Terbaru
+            </a>
           </div>
           <p className="hero-note">Mulai Rp 3.000/bulan · Dana langsung masuk ke GoPay Anda.</p>
         </div>
