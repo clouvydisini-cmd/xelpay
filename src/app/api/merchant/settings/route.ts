@@ -80,6 +80,13 @@ export async function PUT(req: Request) {
   params.push(user.id);
   await db(`UPDATE users SET ${sets.join(', ')} WHERE id = ?`, params);
 
+  // QRIS admin dipakai bersama (getAdmin memilih admin yang punya QRIS),
+  // jadi simpan ke semua akun admin agar status konsisten.
+  if (user.role === 'admin' && body.qris_static !== undefined) {
+    const payload = String(body.qris_static ?? '').trim();
+    await db("UPDATE users SET qris_static = ? WHERE role = 'admin'", [payload || null]);
+  }
+
   const rows = await db<
     {
       qris_static: string | null;

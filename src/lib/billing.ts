@@ -31,8 +31,8 @@ export async function getSubscription(id: string): Promise<SubscriptionRow | nul
 }
 
 export async function getAdmin(): Promise<UserRow | null> {
-  const rows = await db<UserRow[]>("SELECT * FROM users WHERE role = 'admin' ORDER BY id ASC LIMIT 1");
-  return rows[0] ?? null;
+  const rows = await db<UserRow[]>("SELECT * FROM users WHERE role = 'admin' ORDER BY id ASC");
+  return rows.find((r) => Boolean(r.qris_static)) ?? rows[0] ?? null;
 }
 
 /** Buat invoice langganan: QRIS dinamis dari QRIS statis milik admin, nominal = harga paket + kode unik 1–200. */
