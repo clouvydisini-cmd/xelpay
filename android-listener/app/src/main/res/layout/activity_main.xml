@@ -235,7 +235,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:text="Catatan:\n• App hanya membaca notifikasi GoPay Merchant.\n• Biarkan app berjalan di HP yang terpasang GoPay Merchant.\n• Jangan matikan notifikasi GoPay Merchant.\n• Nonaktifkan optimasi baterai bila notifikasi sering terlambat."
+                        android:text="Catatan:\n• App membaca semua notifikasi yang mengandung kata pembayaran, qris, dan diterima.\n• Biarkan app berjalan di HP yang menerima notifikasi pembayaran.\n• Jangan matikan notifikasi pembayaran.\n• Nonaktifkan optimasi baterai bila notifikasi sering terlambat."
                         android:textColor="#5B7894"
                         android:textSize="12sp" />
                 </LinearLayout>

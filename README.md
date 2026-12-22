@@ -27,7 +27,7 @@ Stack: **Next.js 16 (App Router) + TypeScript (TSX) + MySQL (mysql2)**.
 - **Panel admin**: konfirmasi invoice, atur layanan merchant (paket, perpanjang, suspend,
   reset kuota), ubah paket, atur QRIS admin, token listener admin.
 - **Auto-acc**: app listener Android ([android-listener/](android-listener/README.md)) hanya
-  membaca notifikasi GoPay Merchant/GoPay lalu mengirimnya ke `/api/listener/notifications` dengan
+  membaca semua notifikasi yang mengandung kata pembayaran, qris, dan diterima lalu mengirimnya ke `/api/listener/notifications` dengan
   token `XEL:...`. App login memakai akun web XelPay sehingga token terisi otomatis. Token admin
   dipakai untuk auto-aktifkan langganan dan pembayaran admin. App punya navbar bawah (Akun,
   Listener, Pengaturan); di tab Akun ada info akun dan tombol **Buka Web XelPay** yang langsung

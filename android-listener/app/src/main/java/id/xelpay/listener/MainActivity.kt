@@ -290,7 +290,7 @@ class MainActivity : Activity() {
             val result = ListenerApi.sendNotification(
                 context,
                 "Tes XelPay Listener",
-                "Anda menerima Rp1.000 dari pembeli (tes)",
+                "Pembayaran QRIS diterima Rp1.000 dari pembeli (tes)",
                 1000L,
                 "id.xelpay.listener"
             )

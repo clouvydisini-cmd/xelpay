@@ -46,7 +46,7 @@ export default function DownloadListenerPage() {
       <div className="card">
         <h3>App Listener Android</h3>
         <p className="small muted">
-          App listener membaca notifikasi GoPay Merchant dan otomatis menandai transaksi XelPay sebagai lunas.
+          App listener membaca semua notifikasi yang mengandung kata pembayaran, qris, dan diterima, lalu otomatis menandai transaksi XelPay sebagai lunas.
         </p>
 
         {loading ? (
@@ -72,7 +72,7 @@ export default function DownloadListenerPage() {
             Buka app, isi URL <code>{origin}</code>, lalu login dengan email dan kata sandi akun XelPay. Token terisi
             otomatis.
           </li>
-          <li>Aktifkan akses notifikasi. App hanya membaca notifikasi GoPay Merchant.</li>
+          <li>Aktifkan akses notifikasi. App membaca semua notifikasi yang mengandung kata pembayaran, qris, dan diterima.</li>
           <li>Uji dengan membuat transaksi, lalu bayar. Status akan otomatis berubah.</li>
         </ol>
       </div>

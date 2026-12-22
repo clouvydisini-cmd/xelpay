@@ -1,8 +1,8 @@
 # XelPay Listener (Android)
 
-Aplikasi Android kecil untuk **auto-acc pembayaran QRIS**. App ini **hanya** membaca notifikasi
-pembayaran masuk dari aplikasi GoPay (`com.gojek.gopaymerchant`, `com.gojek.gopay`) lalu
-mengirimnya ke XelPay:
+Aplikasi Android kecil untuk **auto-acc pembayaran QRIS**. App ini membaca **semua** notifikasi yang masuk, lalu memfilter berdasarkan isi teksnya.
+Hanya notifikasi yang mengandung kata "pembayaran", "qris", dan "diterima" (case-insensitive)
+yang diproses, lalu dikirim ke XelPay:
 
 ```
 POST {URL_SERVER}/api/listener/notifications
@@ -20,8 +20,8 @@ ini jalur alternatif karena merchant perorangan tidak mendapat callback resmi da
 ## Fitur
 
 - `NotificationListenerService` untuk menangkap notifikasi masuk.
-- Hanya memproses notifikasi dari paket GoPay Merchant (`com.gojek.gopaymerchant`)
-  yang mengandung kata pembayaran masuk dan nominal `Rp...`.
+- Membaca semua notifikasi, lalu memproses yang mengandung kata "pembayaran", "qris",
+  dan "diterima" (case-insensitive) serta nominal `Rp...`.
 - Login dengan **akun web XelPay** (email + kata sandi) lewat `POST /api/listener/login`; token
   `XEL:...` terisi otomatis. Token juga masih bisa ditempel manual di tab Pengaturan.
 - **Navbar bawah** dengan 3 layar terpisah: **Akun**, **Listener**, **Pengaturan**.

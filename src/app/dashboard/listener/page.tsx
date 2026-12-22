@@ -133,7 +133,7 @@ export default function ListenerPage() {
             Buka app, isi URL <code>{origin}</code>, lalu login dengan email dan kata sandi akun XelPay. Token terisi
             otomatis.
           </li>
-          <li>Aktifkan akses notifikasi. App hanya membaca notifikasi GoPay Merchant dan GoPay.</li>
+          <li>Aktifkan akses notifikasi. App membaca semua notifikasi yang mengandung kata pembayaran, qris, dan diterima.</li>
         </ol>
       </div>
 

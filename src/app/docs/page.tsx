@@ -76,7 +76,7 @@ export default function DocsPage() {
           <div className="card">
             <h3>Listener Android</h3>
             <p className="small muted">
-              App listener hanya membaca notifikasi GoPay Merchant/GoPay. Login memakai akun web XelPay lewat{' '}
+              App listener membaca semua notifikasi yang mengandung kata pembayaran, qris, dan diterima. Login memakai akun web XelPay lewat{' '}
               <code>POST /api/listener/login</code>; token <code>XEL:...</code> terisi otomatis.
             </p>
             <pre className="code-block">{`curl -X POST ${origin}/api/listener/login \\

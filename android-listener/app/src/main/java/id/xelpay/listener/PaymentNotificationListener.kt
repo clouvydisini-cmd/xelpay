@@ -6,29 +6,23 @@ import android.service.notification.StatusBarNotification
 import java.util.concurrent.Executors
 
 /**
- * Hanya membaca notifikasi pembayaran masuk dari aplikasi GoPay Merchant,
- * lalu mengirimnya ke XelPay: POST {url}/api/listener/notifications dengan token akun.
+ * Membaca SEMUA notifikasi yang masuk, lalu memfilter berdasarkan isi teksnya.
+ * Hanya notifikasi yang mengandung kata "pembayaran", "qris", dan "diterima"
+ * (case-insensitive) yang diproses, lalu dikirim ke XelPay.
  */
 class PaymentNotificationListener : NotificationListenerService() {
     private val executor = Executors.newSingleThreadExecutor()
 
     companion object {
-        /**
-         * Hanya paket GoPay Merchant yang dipantau. Notifikasi aplikasi lain (GoPay, DANA, BRI, dll.) diabaikan.
-         * GoPay Merchant = com.gojek.gopaymerchant.
-         */
-        private val PACKAGES = setOf(
-            "com.gojek.gopaymerchant"
+        /** Kata wajib yang harus ada di teks notifikasi (case-insensitive). */
+        private val REQUIRED_WORDS = listOf(
+            "pembayaran", "qris", "diterima"
         )
 
-        private val INCOMING_WORDS = listOf(
-            "menerima", "diterima", "masuk", "berhasil", "dibayar",
-            "pembayaran", "received", "paid", "payment"
-        )
+        /** Ambil nominal dari kata "Rp"/"rp", misalnya "Rp 98" -> 98. */
+        private val AMOUNT_REGEX = Regex("(?i)rp\\.?\\s*([0-9][0-9.,]*)")
 
-        private val AMOUNT_REGEX = Regex("(?:Rp|IDR)\\.?\\s*([0-9][0-9.,]*)", RegexOption.IGNORE_CASE)
-
-        /** Ambil nominal rupiah dari teks notifikasi: "Rp75.000" -> 75000. */
+        /** Ambil nominal rupiah dari teks notifikasi: "Rp 98" -> 98. */
         fun parseAmount(text: String): Long? {
             val match = AMOUNT_REGEX.find(text) ?: return null
             var raw = match.groupValues[1]
@@ -44,7 +38,6 @@ class PaymentNotificationListener : NotificationListenerService() {
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
         if (sbn == null) return
         val pkg = sbn.packageName ?: return
-        if (!PACKAGES.contains(pkg)) return
 
         val extras = sbn.notification?.extras ?: return
         val title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()
@@ -53,7 +46,7 @@ class PaymentNotificationListener : NotificationListenerService() {
             ?: return
 
         val combined = ((title ?: "") + " " + body).lowercase()
-        if (INCOMING_WORDS.none { combined.contains(it) }) return
+        if (REQUIRED_WORDS.any { !combined.contains(it) }) return
 
         val amount = parseAmount("${title ?: ""} $body") ?: return
         val postedAt = sbn.postTime
