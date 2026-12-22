@@ -6,7 +6,7 @@ import android.service.notification.StatusBarNotification
 import java.util.concurrent.Executors
 
 /**
- * Hanya membaca notifikasi pembayaran masuk dari aplikasi GoPay (GoPay Merchant / GoPay),
+ * Hanya membaca notifikasi pembayaran masuk dari aplikasi GoPay Merchant,
  * lalu mengirimnya ke XelPay: POST {url}/api/listener/notifications dengan token akun.
  */
 class PaymentNotificationListener : NotificationListenerService() {
@@ -14,12 +14,11 @@ class PaymentNotificationListener : NotificationListenerService() {
 
     companion object {
         /**
-         * Hanya paket GoPay yang dipantau. Notifikasi aplikasi lain (DANA, BRI, dll.) diabaikan.
-         * GoPay Merchant = com.gojek.gopaymerchant, GoPay = com.gojek.gopay.
+         * Hanya paket GoPay Merchant yang dipantau. Notifikasi aplikasi lain (GoPay, DANA, BRI, dll.) diabaikan.
+         * GoPay Merchant = com.gojek.gopaymerchant.
          */
         private val PACKAGES = setOf(
-            "com.gojek.gopaymerchant",
-            "com.gojek.gopay"
+            "com.gojek.gopaymerchant"
         )
 
         private val INCOMING_WORDS = listOf(

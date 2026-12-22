@@ -6,6 +6,7 @@ const ITEMS = [
   { href: '/admin/settings/plans', title: 'Paket & Harga', sub: 'Basic, VIP, harga, kuota, durasi' },
   { href: '/admin/settings/qris', title: 'QRIS Admin', sub: 'QRIS penerima pembayaran langganan' },
   { href: '/admin/settings/keys', title: 'API Key & Listener', sub: 'Kunci admin, token XEL:, riwayat notifikasi' },
+  { href: '/admin/settings/listener-download', title: 'Download App Listener', sub: 'Link download APK untuk user' },
 ];
 
 export default function AdminSettingsPage() {

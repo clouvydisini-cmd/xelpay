@@ -125,7 +125,10 @@ export default function ListenerPage() {
       <div className="card">
         <h3>Cara memasang</h3>
         <ol className="plain-list small numbered">
-          <li>Build folder <code>android-listener/</code> menjadi APK, lalu pasang di HP yang terpasang GoPay Merchant.</li>
+          <li>
+            Unduh APK dari halaman <Link href="/dashboard/download">Download App Listener</Link>, lalu pasang di HP yang
+            terpasang GoPay Merchant.
+          </li>
           <li>
             Buka app, isi URL <code>{origin}</code>, lalu login dengan email dan kata sandi akun XelPay. Token terisi
             otomatis.

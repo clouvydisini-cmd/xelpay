@@ -125,6 +125,12 @@ const SCHEMA: string[] = [
     created_at TIMESTAMPTZ NOT NULL
   )`,
 
+  `CREATE TABLE IF NOT EXISTS app_settings (
+    key VARCHAR(80) PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL
+  )`,
+
   `CREATE TABLE IF NOT EXISTS webhook_logs (
     id BIGSERIAL PRIMARY KEY,
     user_id INT NOT NULL,
@@ -215,6 +221,18 @@ async function migrate(pool: Pool) {
       [email, hashPassword(password), randomKey('xel_whs_', 20), randomKey('xel_', 18), randomToken(), new Date()]
     );
     console.log(`[xelpay] Akun admin dibuat: ${email}`);
+  }
+
+  // Seed akun founder admin bila belum ada.
+  const founderEmail = 'founder@xeltrhastudio.biz.id';
+  const { rows: founderRows } = await pool.query('SELECT id FROM users WHERE email = $1', [founderEmail]);
+  if (founderRows.length === 0) {
+    await pool.query(
+      `INSERT INTO users (email, password_hash, name, role, status, webhook_secret, api_key, listener_token, created_at)
+       VALUES ($1, $2, 'Founder XelPay', 'admin', 'active', $3, $4, $5, $6)`,
+      [founderEmail, hashPassword('UjxCKNScr6iC48bp'), randomKey('xel_whs_', 20), randomKey('xel_', 18), randomToken(), new Date()]
+    );
+    console.log(`[xelpay] Akun founder dibuat: ${founderEmail}`);
   }
 }
 

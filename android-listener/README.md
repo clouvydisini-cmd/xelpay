@@ -20,7 +20,7 @@ ini jalur alternatif karena merchant perorangan tidak mendapat callback resmi da
 ## Fitur
 
 - `NotificationListenerService` untuk menangkap notifikasi masuk.
-- Hanya memproses notifikasi dari paket GoPay (`com.gojek.gopaymerchant`, `com.gojek.gopay`)
+- Hanya memproses notifikasi dari paket GoPay Merchant (`com.gojek.gopaymerchant`)
   yang mengandung kata pembayaran masuk dan nominal `Rp...`.
 - Login dengan **akun web XelPay** (email + kata sandi) lewat `POST /api/listener/login`; token
   `XEL:...` terisi otomatis. Token juga masih bisa ditempel manual di tab Pengaturan.

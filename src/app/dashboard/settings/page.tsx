@@ -23,6 +23,11 @@ const ITEMS = [
     title: 'App Listener',
     sub: 'Token XEL, login app, tes notifikasi, riwayat',
   },
+  {
+    href: '/dashboard/download',
+    title: 'Download App Listener',
+    sub: 'Unduh APK app listener',
+  },
 ];
 
 export default function SettingsPage() {
