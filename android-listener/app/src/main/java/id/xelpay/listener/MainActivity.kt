@@ -120,6 +120,8 @@ class MainActivity : Activity() {
             showApp()
             KeepAliveService.start(this)
         }
+        // Cek update APK di Supabase setiap app dibuka.
+        UpdateManager.check(this)
     }
 
     override fun onResume() {
@@ -129,6 +131,8 @@ class MainActivity : Activity() {
             val token = ListenerApi.token(this)
             if (token.isNotEmpty()) KeepAliveService.start(this)
         }
+        // Lanjutkan update bila izin install baru saja diberikan.
+        UpdateManager.resumePending(this)
     }
 
     /* ---------- Navigasi layar ---------- */

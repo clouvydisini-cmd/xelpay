@@ -131,6 +131,16 @@ const SCHEMA: string[] = [
     updated_at TIMESTAMPTZ NOT NULL
   )`,
 
+  `CREATE TABLE IF NOT EXISTS app_version (
+    id BIGSERIAL PRIMARY KEY,
+    version_code INT NOT NULL,
+    version_name TEXT NOT NULL,
+    apk_url TEXT NOT NULL,
+    force_update BOOLEAN NOT NULL DEFAULT FALSE,
+    changelog TEXT NOT NULL DEFAULT '',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`,
+
   `CREATE TABLE IF NOT EXISTS webhook_logs (
     id BIGSERIAL PRIMARY KEY,
     user_id INT NOT NULL,
