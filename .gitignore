@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.log
+data/
+android-listener/.gradle/
+android-listener/build/
+android-listener/app/build/
+android-listener/local.properties
+android-listener/.idea/
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/
