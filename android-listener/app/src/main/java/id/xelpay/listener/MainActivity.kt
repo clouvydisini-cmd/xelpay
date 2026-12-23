@@ -111,6 +111,7 @@ class MainActivity : Activity() {
     // Tab Akun
     private lateinit var tvAccount: TextView
     private lateinit var btnRefreshAccount: Button
+    private lateinit var btnLogoutAccount: Button
     private lateinit var btnOpenWeb: Button
 
     // Tab Listener
@@ -176,6 +177,7 @@ class MainActivity : Activity() {
 
         tvAccount = findViewById(R.id.tvAccount)
         btnRefreshAccount = findViewById(R.id.btnRefreshAccount)
+        btnLogoutAccount = findViewById(R.id.btnLogoutAccount)
         btnOpenWeb = findViewById(R.id.btnOpenWeb)
 
         webView = findViewById(R.id.webView)
@@ -217,6 +219,7 @@ class MainActivity : Activity() {
             true
         }
         btnRefreshAccount.setOnClickListener { refreshAccount() }
+        btnLogoutAccount.setOnClickListener { confirmLogout() }
         btnOpenWeb.setOnClickListener { openWeb() }
         btnAccess.setOnClickListener { openNotificationAccess() }
         btnTest.setOnClickListener { sendTest() }
@@ -855,9 +858,13 @@ class MainActivity : Activity() {
             .setMessage("Token akan dihapus dari app ini.")
             .setPositiveButton("Keluar") { _, _ ->
                 ListenerApi.prefs(this).edit().remove("token").remove("email").apply()
+                KeepAliveService.stop(this)
                 etPassword.setText("")
                 etTokenSettings.setText("")
+                etEmailSettings.setText("")
+                tvAccount.text = ""
                 tvSettingsMsg.text = ""
+                selectTab(0)
                 clearWebSession()
                 showLogin()
             }

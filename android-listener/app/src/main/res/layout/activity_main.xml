@@ -741,6 +741,18 @@
                         android:text="Muat Ulang Akun"
                         android:textColor="#0284C7" />
 
+                    <Button
+                        android:id="@+id/btnLogoutAccount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:backgroundTint="#FEE2E2"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
+                        android:text="Keluar Akun"
+                        android:textColor="#DC2626"
+                        android:textStyle="bold" />
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
