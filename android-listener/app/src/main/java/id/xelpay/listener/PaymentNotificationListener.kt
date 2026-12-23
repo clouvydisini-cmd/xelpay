@@ -102,7 +102,9 @@ class PaymentNotificationListener : NotificationListenerService() {
     }
 
     private fun sendWithRetry(pkg: String, title: String?, text: String, amount: Long, postedAt: Long) {
-        // Coba beberapa kali; notifikasi yang sama dalam 15 detik diabaikan server.
+        val entryId = postedAt.toString() + "_" + amount.toString()
+        var lastMessage = ""
+        var success = false
         for (attempt in 0 until 5) {
             val result = ListenerApi.sendNotification(
                 applicationContext,
@@ -111,12 +113,26 @@ class PaymentNotificationListener : NotificationListenerService() {
                 amount,
                 pkg
             )
-            if (result.ok) return
+            lastMessage = result.message
+            if (result.ok) { success = true; break }
             try {
                 Thread.sleep(3000L * (attempt + 1))
             } catch (_: InterruptedException) {
                 return
             }
         }
+        ActivityLog.add(
+            applicationContext,
+            ActivityEntry(
+                id = entryId,
+                time = postedAt,
+                title = title ?: "",
+                text = text,
+                packageName = pkg,
+                amount = amount,
+                status = if (success) "success" else "failed",
+                message = if (success) "Terkirim ke server" else "Gagal: $lastMessage"
+            )
+        )
     }
 }
