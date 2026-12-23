@@ -107,7 +107,6 @@ class MainActivity : Activity() {
     // Tab Beranda (WebView dashboard XelPay)
     private lateinit var webView: WebView
     private lateinit var webProgress: ProgressBar
-    private lateinit var btnWebReload: TextView
 
     // Tab Akun
     private lateinit var tvAccount: TextView
@@ -181,7 +180,6 @@ class MainActivity : Activity() {
 
         webView = findViewById(R.id.webView)
         webProgress = findViewById(R.id.webProgress)
-        btnWebReload = findViewById(R.id.btnWebReload)
 
         tvListenerStatus = findViewById(R.id.tvListenerStatus)
         btnAccess = findViewById(R.id.btnAccess)
@@ -212,7 +210,12 @@ class MainActivity : Activity() {
         navAccount.setOnClickListener { selectTab(1) }
         navListener.setOnClickListener { selectTab(2) }
         navSettings.setOnClickListener { selectTab(3) }
-        btnWebReload.setOnClickListener { reloadWeb() }
+        // Bar tanpa ruang: muat ulang dashboard lewat tekan lama tab Website.
+        navWebsite.setOnLongClickListener {
+            reloadWeb()
+            Toast.makeText(this, "Memuat ulang dashboard...", Toast.LENGTH_SHORT).show()
+            true
+        }
         btnRefreshAccount.setOnClickListener { refreshAccount() }
         btnOpenWeb.setOnClickListener { openWeb() }
         btnAccess.setOnClickListener { openNotificationAccess() }
