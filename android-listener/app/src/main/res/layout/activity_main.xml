@@ -107,24 +107,6 @@
         android:orientation="vertical"
         android:visibility="gone">
 
-        <!-- Navbar atas: 3 tab -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#FFFFFF"
-            android:elevation="4dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingLeft="8dp"
-            android:paddingTop="6dp"
-            android:paddingRight="8dp"
-            android:paddingBottom="6dp">
-
-            <TextView android:id="@+id/navDashboard" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="3dp" android:layout_marginRight="3dp" android:layout_weight="1" android:gravity="center" android:paddingTop="10dp" android:paddingBottom="10dp" android:text="Dashboard" android:textColor="#5B7894" android:textSize="13sp" />
-            <TextView android:id="@+id/navActivity" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="3dp" android:layout_marginRight="3dp" android:layout_weight="1" android:gravity="center" android:paddingTop="10dp" android:paddingBottom="10dp" android:text="Aktivitas" android:textColor="#5B7894" android:textSize="13sp" />
-            <TextView android:id="@+id/navSettings" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="3dp" android:layout_marginRight="3dp" android:layout_weight="1" android:gravity="center" android:paddingTop="10dp" android:paddingBottom="10dp" android:text="Pengaturan" android:textColor="#5B7894" android:textSize="13sp" />
-        </LinearLayout>
-
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -194,5 +176,23 @@
             </ScrollView>
 
         </FrameLayout>
+
+        <!-- Navbar bawah: 3 tab -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:elevation="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="8dp"
+            android:paddingTop="6dp"
+            android:paddingRight="8dp"
+            android:paddingBottom="6dp">
+
+            <TextView android:id="@+id/navDashboard" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="3dp" android:layout_marginRight="3dp" android:layout_weight="1" android:gravity="center" android:paddingTop="10dp" android:paddingBottom="10dp" android:text="Dashboard" android:textColor="#5B7894" android:textSize="13sp" />
+            <TextView android:id="@+id/navActivity" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="3dp" android:layout_marginRight="3dp" android:layout_weight="1" android:gravity="center" android:paddingTop="10dp" android:paddingBottom="10dp" android:text="Aktivitas" android:textColor="#5B7894" android:textSize="13sp" />
+            <TextView android:id="@+id/navSettings" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="3dp" android:layout_marginRight="3dp" android:layout_weight="1" android:gravity="center" android:paddingTop="10dp" android:paddingBottom="10dp" android:text="Pengaturan" android:textColor="#5B7894" android:textSize="13sp" />
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

@@ -134,9 +134,14 @@ export default function DashboardPage() {
               {account.plan ? `Berakhir ${tanggal(account.plan_expires_at)}` : 'Belum ada paket'}
             </div>
           </div>
-          <Link href="/dashboard/billing" className="btn btn-ghost btn-sm">
-            Kelola
-          </Link>
+          <div className="actions">
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => load(true)}>
+              Muat Ulang
+            </button>
+            <Link href="/dashboard/billing" className="btn btn-ghost btn-sm">
+              Kelola
+            </Link>
+          </div>
         </div>
         <div className="progress">
           <div style={{ width: `${quotaPct}%` }} />
