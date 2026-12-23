@@ -2,15 +2,29 @@ import crypto from 'node:crypto';
 import { db } from './db';
 import { publicPayment, type PaymentRow, type UserRow } from './models';
 
-/** Kirim webhook ke URL milik merchant lalu catat hasilnya. Satu percobaan, timeout 8 detik. */
-export async function dispatchWebhook(user: UserRow, event: string, payment: PaymentRow): Promise<void> {
+export interface WebhookResult {
+  ok: boolean;
+  status_code: number | null;
+  error: string | null;
+}
+
+/**
+ * Kirim satu webhook ke URL milik merchant lalu catat hasilnya di webhook_logs.
+ * Satu percobaan, timeout 8 detik.
+ */
+export async function sendWebhook(
+  user: UserRow,
+  event: string,
+  data: unknown,
+  paymentId: string | null = null
+): Promise<WebhookResult | null> {
   const url = user.webhook_url;
-  if (!url) return;
+  if (!url) return null;
 
   const body = JSON.stringify({
     event,
     sent_at: new Date().toISOString(),
-    data: publicPayment(payment),
+    data,
   });
   const signature = crypto.createHmac('sha256', user.webhook_secret).update(body).digest('hex');
 
@@ -40,6 +54,26 @@ export async function dispatchWebhook(user: UserRow, event: string, payment: Pay
   await db(
     `INSERT INTO webhook_logs (user_id, payment_id, event, url, status_code, ok, error, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    [user.id, payment.id, event, url, statusCode, ok ? 1 : 0, error, new Date()]
+    [user.id, paymentId, event, url, statusCode, ok ? 1 : 0, error, new Date()]
+  );
+
+  return { ok, status_code: statusCode, error };
+}
+
+/** Kirim webhook pembayaran (payment.paid, payment.expired, payment.canceled). */
+export async function dispatchWebhook(user: UserRow, event: string, payment: PaymentRow): Promise<void> {
+  await sendWebhook(user, event, publicPayment(payment), payment.id);
+}
+
+/** Kirim webhook percobaan (webhook.test) untuk menguji URL dan secret. */
+export async function dispatchTestWebhook(user: UserRow): Promise<WebhookResult | null> {
+  return sendWebhook(
+    user,
+    'webhook.test',
+    {
+      message: 'Ini webhook percobaan dari XelPay.',
+      webhook_url: user.webhook_url,
+    },
+    null
   );
 }

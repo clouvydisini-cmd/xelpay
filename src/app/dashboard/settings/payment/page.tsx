@@ -51,6 +51,26 @@ export default function PaymentSettingsPage() {
     await load(false);
   }
 
+  async function sendTestWebhook() {
+    setMsg(null);
+    setBusy(true);
+    const res = await apiFetch('/api/merchant/webhook/test', { method: 'POST' });
+    setBusy(false);
+    if (!res.ok) {
+      setMsg({ kind: 'danger', text: errorMessage(res.data, 'Gagal mengirim webhook percobaan.') });
+      return;
+    }
+    if (res.data.ok) {
+      setMsg({ kind: 'ok', text: 'Webhook percobaan terkirim. Cek log di bawah.' });
+    } else {
+      setMsg({
+        kind: 'danger',
+        text: `Webhook gagal: ${res.data.error || 'server tujuan menolak'}${res.data.status_code ? ` (HTTP ${res.data.status_code})` : ''}`,
+      });
+    }
+    await load(false);
+  }
+
   async function saveMarkup() {
     const value = Number(markupValue);
     if (!Number.isFinite(value) || value < 0) {
@@ -151,14 +171,28 @@ export default function PaymentSettingsPage() {
             placeholder="https://toko-anda.com/webhook/xelpay"
           />
         </label>
-        <button
-          type="button"
-          className="btn btn-primary"
-          disabled={busy}
-          onClick={() => save({ webhook_url: webhookUrl }, 'URL webhook disimpan.')}
-        >
-          Simpan webhook
-        </button>
+        <div className="input-row" style={{ marginTop: 10 }}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={busy}
+            onClick={() => save({ webhook_url: webhookUrl }, 'URL webhook disimpan.')}
+          >
+            Simpan webhook
+          </button>
+          <button
+            type="button"
+            className="btn"
+            disabled={busy || !webhookUrl}
+            onClick={sendTestWebhook}
+          >
+            Kirim tes webhook
+          </button>
+        </div>
+        <p className="small muted" style={{ marginTop: 8 }}>
+          Event yang dikirim: <code>payment.paid</code>, <code>payment.expired</code>, <code>payment.canceled</code>, dan{' '}
+          <code>webhook.test</code> dari tombol tes. Lihat <Link href="/docs#webhook">dokumentasi webhook</Link>.
+        </p>
 
         <div className="section-row" style={{ marginTop: 18 }}>
           <h3 className="mb-0">Log webhook</h3>

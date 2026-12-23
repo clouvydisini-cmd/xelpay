@@ -1645,3 +1645,35 @@ body {
     top: -90px;
   }
 }
+
+/* Tabel dokumentasi */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.table th {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.table td code {
+  white-space: nowrap;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
