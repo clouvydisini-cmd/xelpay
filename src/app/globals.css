@@ -1496,3 +1496,152 @@ button:focus-visible {
 .back-link:hover {
   color: var(--primary);
 }
+
+/* ---------- Upgrade UI v3 ---------- */
+
+body {
+  background-image: radial-gradient(900px 480px at 100% -10%, color-mix(in srgb, var(--sky) 10%, transparent), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+.site-header {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 4px 18px rgba(2, 132, 199, 0.06);
+}
+
+.brand {
+  letter-spacing: -0.01em;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0 62px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  right: -110px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--sky) 26%, transparent), transparent 68%);
+  pointer-events: none;
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5.6vw, 3.05rem);
+  line-height: 1.12;
+}
+
+.hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 750;
+}
+
+.hero-cta .btn {
+  min-height: 46px;
+}
+
+.hero-cta .btn-primary {
+  color: #ffffff;
+}
+
+.section-head h2 {
+  letter-spacing: -0.02em;
+}
+
+.card,
+.card-flat,
+.step,
+.price-card,
+.auth-card {
+  border-radius: 18px;
+}
+
+.price-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.price-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(2, 132, 199, 0.12);
+}
+
+.price-card.featured {
+  border-color: color-mix(in srgb, var(--sky) 55%, var(--border));
+  box-shadow: 0 16px 38px rgba(2, 132, 199, 0.16);
+}
+
+.price-card.featured .tag {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+}
+
+[data-theme='dark'] .price-card.featured .tag {
+  color: #04203a;
+}
+
+.step .num {
+  font-weight: 800;
+}
+
+.auth-wrap {
+  background:
+    radial-gradient(760px 420px at 85% 0%, color-mix(in srgb, var(--sky) 22%, transparent), transparent 66%),
+    radial-gradient(560px 320px at 0% 100%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 66%),
+    var(--bg);
+}
+
+.auth-card {
+  box-shadow: 0 20px 48px rgba(2, 132, 199, 0.14);
+}
+
+.app-header {
+  border-bottom-color: color-mix(in srgb, var(--border) 80%, transparent);
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.05);
+}
+
+.bottom-nav {
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.bottom-nav a.active {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sky-soft) 80%, var(--surface)) 0%, var(--sky-soft) 100%);
+}
+
+.site-footer {
+  border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 42px 0 38px;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .hero::before {
+    width: 220px;
+    height: 220px;
+    right: -90px;
+    top: -90px;
+  }
+}

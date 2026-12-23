@@ -1,4 +1,4 @@
-# XelPay Listener (Android)
+# XelPay (Android)
 
 Aplikasi Android kecil untuk **auto-acc pembayaran QRIS**. App ini membaca **semua** notifikasi yang masuk, lalu memfilter berdasarkan isi teksnya.
 Hanya notifikasi yang mengandung kata "pembayaran", "qris", dan "diterima" (case-insensitive)
@@ -53,13 +53,13 @@ Pilih salah satu:
 ## Cara Pakai
 
 1. Pasang APK di HP Android yang terpasang **GoPay Merchant**.
-2. Buka **XelPay Listener**, lalu isi:
+2. Buka **XelPay**, lalu isi:
    - **URL Server**: alamat XelPay, misalnya `https://xelpay.domain-anda.com`
    - **Email** dan **Kata Sandi**: akun web XelPay Anda
    - Tekan **Masuk**. Setelah berhasil, app masuk ke layar **Akun** dengan navbar bawah.
 3. Tab **Akun**: lihat info akun. Tekan **Buka Web XelPay** untuk membuka dashboard di browser
    tanpa login ulang.
-4. Tab **Listener**: tekan **Aktifkan Akses Notifikasi** → izinkan XelPay Listener.
+4. Tab **Listener**: tekan **Aktifkan Akses Notifikasi** → izinkan XelPay.
 5. Tab **Pengaturan**: ubah URL, email, atau tempel token `XEL:...` manual, lalu **Simpan
    Pengaturan**. Tombol **Keluar Akun** menghapus token dari app.
 6. Pastikan notifikasi GoPay Merchant tidak dimatikan dan HP terhubung internet.

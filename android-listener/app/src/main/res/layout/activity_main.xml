@@ -2,7 +2,424 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4FAFF">
+    android:background="@drawable/bg_screen"
+    android:fitsSystemWindows="true">
+
+    <!-- Tutorial penggunaan app -->
+    <ScrollView
+        android:id="@+id/screenTutorial"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:paddingTop="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_badge_ok"
+                android:paddingLeft="12dp"
+                android:paddingTop="4dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="4dp"
+                android:text="TUTORIAL XELPAY"
+                android:textColor="#0284C7"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTutorialIcon"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/bg_icon_circle"
+                android:gravity="center"
+                android:text="👋"
+                android:textSize="40sp" />
+
+            <TextView
+                android:id="@+id/tvTutorialTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Selamat datang di XelPay"
+                android:textColor="#0B2A45"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTutorialDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text=""
+                android:textColor="#5B7894"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_ok"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="3dp"
+                    android:text="TIPS"
+                    android:textColor="#0284C7"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTutorialTip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text=""
+                    android:textColor="#0B2A45"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvTutorialDots"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:text="1 / 4"
+                android:textColor="#5B7894"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnTutorialPrev"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:text="Kembali"
+                    android:textColor="#0284C7"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnTutorialNext"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="6dp"
+                    android:layout_weight="1.4"
+                    android:background="@drawable/bg_button_primary"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:text="Lanjut"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Layar izin wajib saat pertama dibuka -->
+    <ScrollView
+        android:id="@+id/screenPermissions"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:paddingTop="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_badge_ok"
+                android:paddingLeft="12dp"
+                android:paddingTop="4dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="4dp"
+                android:text="IZIN APLIKASI"
+                android:textColor="#0284C7"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Atur semua izin"
+                android:textColor="#0B2A45"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Izin wajib diatur sebelum mulai. Semua izin diperlukan agar pembayaran masuk dan update berjalan otomatis."
+                android:textColor="#5B7894"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvPermissionProgress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_badge_ok"
+                android:gravity="center"
+                android:padding="10dp"
+                android:text="0 / 4 izin aktif"
+                android:textColor="#0284C7"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <!-- 1. Izin notifikasi -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="1. Izin Notifikasi"
+                    android:textColor="#0B2A45"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Agar notifikasi layanan 24 jam tampil di HP."
+                    android:textColor="#5B7894"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvPermNotifStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Status: memeriksa..."
+                    android:textColor="#0284C7"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnPermNotif"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:backgroundTint="#0284C7"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:text="Izinkan Notifikasi"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 2. Akses notifikasi (Notification Listener) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="2. Akses Notifikasi Pembayaran"
+                    android:textColor="#0B2A45"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Agar XelPay bisa membaca notifikasi pembayaran QRIS yang masuk."
+                    android:textColor="#5B7894"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvPermAccessStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Status: memeriksa..."
+                    android:textColor="#0284C7"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnPermAccess"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:backgroundTint="#0284C7"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:text="Buka Akses Notifikasi"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 3. Optimasi baterai -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="3. Matikan Optimasi Baterai"
+                    android:textColor="#0B2A45"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Agar listener tetap hidup saat layar HP mati."
+                    android:textColor="#5B7894"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvPermBatteryStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Status: memeriksa..."
+                    android:textColor="#0284C7"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnPermBattery"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:backgroundTint="#0284C7"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:text="Matikan Optimasi Baterai"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 4. Izin install update -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="4. Izin Install Update"
+                    android:textColor="#0B2A45"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Agar XelPay bisa memasang versi baru otomatis dari dalam app."
+                    android:textColor="#5B7894"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvPermInstallStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Status: memeriksa..."
+                    android:textColor="#0284C7"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnPermInstall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:backgroundTint="#0284C7"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:text="Izinkan Install Update"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnPermissionStart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_button_primary"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp"
+                android:text="Mulai Gunakan XelPay"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPermissionHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:text="Selesaikan keempat izin di atas untuk melanjutkan."
+                android:textColor="#5B7894"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </ScrollView>
 
     <!-- Layar login (tampil bila belum punya token) -->
     <ScrollView
@@ -26,7 +443,7 @@
                 android:paddingTop="4dp"
                 android:paddingRight="12dp"
                 android:paddingBottom="4dp"
-                android:text="LISTENER ANDROID"
+                android:text="XELPAY ANDROID"
                 android:textColor="#0284C7"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -44,7 +461,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Masuk dengan akun web XelPay. Notifikasi GoPay Merchant akan diteruskan otomatis."
+                android:text="Masuk dengan akun web XelPay. Dashboard tampil di dalam app dan notifikasi GoPay Merchant diteruskan otomatis."
                 android:textColor="#5B7894"
                 android:textSize="14sp" />
 
@@ -130,9 +547,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:backgroundTint="#0284C7"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:paddingTop="13dp"
+                    android:paddingBottom="13dp"
                     android:text="Masuk"
                     android:textColor="#FFFFFF"
                     android:textStyle="bold" />
@@ -143,7 +560,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:lineSpacingExtra="3dp"
-                android:text="Setelah login Anda bisa melihat info akun, mengatur listener, dan membuka dashboard web tanpa login ulang."
+                android:text="Setelah login, app langsung membuka dashboard XelPay. Listener tetap berjalan di belakang lewat tab Listener."
                 android:textColor="#5B7894"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -157,16 +574,150 @@
         android:orientation="vertical"
         android:visibility="gone">
 
+        <!-- Navbar atas -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:baselineAligned="false"
+            android:elevation="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="8dp"
+            android:paddingTop="6dp"
+            android:paddingRight="8dp"
+            android:paddingBottom="6dp">
+
+            <TextView
+                android:id="@+id/navWebsite"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="4dp"
+                android:background="@drawable/bg_nav_active"
+                android:gravity="center"
+                android:paddingLeft="10dp"
+                android:paddingTop="9dp"
+                android:paddingRight="10dp"
+                android:paddingBottom="9dp"
+                android:text="Website"
+                android:textColor="#0284C7"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/navAccount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:text="Akun"
+                android:textColor="#5B7894"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/navListener"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:text="Listener"
+                android:textColor="#5B7894"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/navSettings"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:text="Pengaturan"
+                android:textColor="#5B7894"
+                android:textSize="13sp" />
+        </LinearLayout>
+
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1">
 
+            <!-- Tab Website: WebView dashboard XelPay -->
+            <LinearLayout
+                android:id="@+id/screenWeb"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#FFFFFF"
+                    android:elevation="2dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="16dp"
+                    android:paddingTop="10dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="XelPay"
+                        android:textColor="#0B2A45"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnWebReload"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_nav_active"
+                        android:paddingLeft="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingRight="12dp"
+                        android:paddingBottom="6dp"
+                        android:text="Muat Ulang"
+                        android:textColor="#0284C7"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/webProgress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:max="100"
+                    android:progressTint="#0EA5E9"
+                    android:visibility="gone" />
+
+                <WebView
+                    android:id="@+id/webView"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="#F4FAFF" />
+            </LinearLayout>
+
             <!-- Tab Akun -->
             <ScrollView
                 android:id="@+id/screenAccount"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -211,7 +762,7 @@
                         android:backgroundTint="#0284C7"
                         android:paddingTop="12dp"
                         android:paddingBottom="12dp"
-                        android:text="Buka Web XelPay"
+                        android:text="Buka di Browser"
                         android:textColor="#FFFFFF"
                         android:textStyle="bold" />
 
@@ -231,7 +782,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:lineSpacingExtra="3dp"
-                        android:text="Tombol Buka Web langsung masuk ke dashboard tanpa login ulang, sama seperti saat membuka XelPay di browser."
+                        android:text="Tombol Buka di Browser langsung masuk ke dashboard tanpa login ulang, sama seperti saat membuka XelPay di browser."
                         android:textColor="#5B7894"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -466,6 +1017,18 @@
                         android:textSize="13sp" />
 
                     <Button
+                        android:id="@+id/btnTutorial"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:backgroundTint="#E0F2FE"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
+                        android:text="Tutorial Penggunaan"
+                        android:textColor="#0284C7"
+                        android:textStyle="bold" />
+
+                    <Button
                         android:id="@+id/btnLogout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -478,62 +1041,5 @@
                 </LinearLayout>
             </ScrollView>
         </FrameLayout>
-
-        <!-- Navbar bawah -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#FFFFFF"
-            android:baselineAligned="false"
-            android:elevation="8dp"
-            android:orientation="horizontal"
-            android:paddingLeft="8dp"
-            android:paddingTop="6dp"
-            android:paddingRight="8dp"
-            android:paddingBottom="8dp">
-
-            <TextView
-                android:id="@+id/navAccount"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="3dp"
-                android:layout_marginRight="3dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
-                android:text="Akun"
-                android:textColor="#0284C7"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/navListener"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="3dp"
-                android:layout_marginRight="3dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
-                android:text="Listener"
-                android:textColor="#5B7894"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/navSettings"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="3dp"
-                android:layout_marginRight="3dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
-                android:text="Pengaturan"
-                android:textColor="#5B7894"
-                android:textSize="13sp" />
-        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

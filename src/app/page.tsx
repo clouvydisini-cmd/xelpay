@@ -71,7 +71,7 @@ export default function HomePage() {
             <div className="card-flat">
               <h3>Konfirmasi otomatis</h3>
               <p className="small muted mb-0">
-                App listener Android membaca notifikasi GoPay Merchant, lalu menandai transaksi lunas.
+                Aplikasi XelPay untuk Android membaca notifikasi GoPay Merchant, lalu menandai transaksi lunas.
               </p>
             </div>
             <div className="card-flat">
@@ -132,8 +132,8 @@ export default function HomePage() {
             </div>
             <div className="step">
               <div className="num">2</div>
-              <h3>Simpan QRIS &amp; pasang listener</h3>
-              <p className="small muted mb-0">Tempel QRIS GoPay Merchant, lalu login app listener di HP Anda.</p>
+              <h3>Simpan QRIS &amp; pasang aplikasi XelPay</h3>
+              <p className="small muted mb-0">Tempel QRIS GoPay Merchant, lalu login aplikasi XelPay di HP Anda.</p>
             </div>
             <div className="step">
               <div className="num">3</div>

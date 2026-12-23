@@ -103,7 +103,7 @@ class KeepAliveService : Service() {
             val nm = getSystemService(NotificationManager::class.java) ?: return
             val ch = NotificationChannel(
                 CHANNEL_ID,
-                "XelPay Listener",
+                "XelPay",
                 NotificationManager.IMPORTANCE_LOW
             )
             ch.description = "Menjaga listener tetap berjalan 24 jam"
@@ -129,7 +129,7 @@ class KeepAliveService : Service() {
             builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
         }
         val notif = builder
-            .setContentTitle("XelPay Listener aktif")
+            .setContentTitle("XelPay aktif")
             .setContentText("Mendengarkan notifikasi pembayaran 24 jam")
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentIntent(pi)
