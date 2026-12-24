@@ -13,6 +13,7 @@ export async function GET(req: Request) {
     ok: true,
     account: await accountPayload(user),
     qris_ready: Boolean(user.qris_static),
+    payment_provider: user.payment_provider === 'dana' ? 'dana' : 'gopay',
     web_login_url: autoLoginUrl(originOf(req), user.id),
   });
 }

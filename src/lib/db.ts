@@ -69,6 +69,7 @@ const SCHEMA: string[] = [
     plan_started_at TIMESTAMPTZ NULL,
     plan_expires_at TIMESTAMPTZ NULL,
     qris_static TEXT NULL,
+    payment_provider TEXT NOT NULL DEFAULT 'gopay' CHECK (payment_provider IN ('gopay','dana')),
     webhook_url VARCHAR(255) NULL,
     webhook_secret VARCHAR(80) NOT NULL,
     api_key VARCHAR(80) NOT NULL,
@@ -180,6 +181,7 @@ async function migrate(pool: Pool) {
     await pool.query(stmt);
   }
 
+  await addColumn(pool, "ALTER TABLE users ADD COLUMN IF NOT EXISTS payment_provider TEXT NOT NULL DEFAULT 'gopay'");
   await addColumn(pool, "ALTER TABLE users ADD COLUMN IF NOT EXISTS markup_type TEXT NOT NULL DEFAULT 'percent'");
   await addColumn(pool, "ALTER TABLE users ADD COLUMN IF NOT EXISTS markup_value NUMERIC(12,2) NOT NULL DEFAULT 0");
   await addColumn(pool, 'ALTER TABLE payments ADD COLUMN IF NOT EXISTS base_amount BIGINT');

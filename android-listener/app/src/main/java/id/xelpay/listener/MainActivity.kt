@@ -53,9 +53,9 @@ class MainActivity : Activity() {
     private var tutorialIndex = 0
     private var tutorialForOnboarding = false
     private val tutorialSlides = listOf(
-        TutorialSlide("👋", "Selamat datang di XelPay", "XelPay mendeteksi notifikasi pembayaran GoPay Merchant dan mengirimkannya ke server XelPay. Dashboard merchant tetap tersedia di browser.", "Tutorial ini menjelaskan cara memakai app. Setelah ini Anda akan mengatur izin wajib."),
+        TutorialSlide("👋", "Selamat datang di XelPay", "XelPay mendeteksi notifikasi pembayaran GoPay Merchant atau DANA sesuai pilihan Anda, lalu mengirimkannya ke server XelPay. Dashboard merchant tetap tersedia di browser.", "Tutorial ini menjelaskan cara memakai app. Setelah ini Anda akan mengatur izin wajib."),
         TutorialSlide("🔐", "Login sekali", "Masuk dengan akun web XelPay. Token listener terisi otomatis. Tab Dashboard menampilkan status, tab Aktivitas menampilkan riwayat notifikasi.", "Gunakan email dan kata sandi akun XelPay Anda saat login pertama."),
-        TutorialSlide("🔔", "Listener 24 jam", "Aktifkan akses notifikasi dan layanan 24 jam. Listener membaca notifikasi yang berisi kata pembayaran, qris, dan diterima, lalu mengirim nominalnya ke server.", "Jangan matikan notifikasi pembayaran. Matikan juga optimasi baterai agar listener tetap hidup saat layar tidur."),
+        TutorialSlide("🔔", "Listener 24 jam", "Aktifkan akses notifikasi dan layanan 24 jam. Untuk GoPay Merchant, listener membaca notifikasi yang berisi kata pembayaran, qris, dan diterima. Untuk DANA, listener membaca notifikasi dari aplikasi DANA (id.dana), lalu mengirim nominalnya ke server.", "Jangan matikan notifikasi pembayaran. Matikan juga optimasi baterai agar listener tetap hidup saat layar tidur."),
         TutorialSlide("🔄", "Update otomatis", "XelPay mengecek versi baru dari GitHub Releases. Jika ada versi baru, muncul dialog update dengan progress unduhan dan installer. Login Anda tetap tersimpan setelah update.", "Izinkan install update agar pembaruan bisa dipasang langsung dari dalam app.")
     )
 
@@ -431,10 +431,12 @@ class MainActivity : Activity() {
             val battery = if (isBatteryOptimizationIgnored()) "dimatikan" else "aktif"
             val url = ListenerApi.baseUrl(this).ifEmpty { "(belum diatur)" }
             val token = if (ListenerApi.token(this).isEmpty()) "(belum diatur)" else "terisi"
-            val statusText = "Akses notifikasi: $access\nLayanan 24 jam: $keepAlive\nOptimasi baterai: $battery\nURL server: $url\nToken: $token"
+            val providerNow = ListenerApi.provider(this).let { if (it == "dana") "DANA" else "GoPay Merchant" }
+            val statusText = "Akses notifikasi: $access\nLayanan 24 jam: $keepAlive\nOptimasi baterai: $battery\nURL server: $url\nToken: $token\nPenyedia: $providerNow"
             runOnUiThread {
                 tvDashboardStatus.text = statusText
                 if (result.ok && result.account != null) {
+                    ListenerApi.prefs(this).edit().putString("provider", result.provider).apply()
                     tvAccount.text = formatAccount(result.account, result.qrisReady)
                 } else {
                     tvAccount.text = "Gagal memuat akun: ${result.message}"
@@ -459,6 +461,8 @@ class MainActivity : Activity() {
         } else if (a.optString("role") != "admin") {
             sb.append("Paket: -\n")
         }
+        val provider = a.optString("payment_provider") == "dana" || ListenerApi.provider(this) == "dana"
+        sb.append("Penyedia: ").append(if (provider) "DANA" else "GoPay Merchant").append("\n")
         sb.append("QRIS: ").append(if (qrisReady) "siap" else "belum diatur").append("\n")
         sb.append("Pesan: ").append(a.optString("message", "-"))
         return sb.toString()

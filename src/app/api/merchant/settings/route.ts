@@ -23,6 +23,15 @@ export async function PUT(req: Request) {
     params.push(payload || null);
   }
 
+  if (body.payment_provider !== undefined) {
+    const provider = String(body.payment_provider ?? '').trim().toLowerCase();
+    if (!['gopay', 'dana'].includes(provider)) {
+      return fail("payment_provider harus 'gopay' atau 'dana'.", 422);
+    }
+    sets.push('payment_provider = ?');
+    params.push(provider);
+  }
+
   if (body.webhook_url !== undefined) {
     const url = String(body.webhook_url ?? '').trim();
     if (url) {
@@ -90,13 +99,14 @@ export async function PUT(req: Request) {
   const rows = await db<
     {
       qris_static: string | null;
+      payment_provider: string | null;
       webhook_url: string | null;
       expiry_minutes: number;
       markup_type: string;
       markup_value: number | string;
     }[]
   >(
-    'SELECT qris_static, webhook_url, expiry_minutes, markup_type, markup_value FROM users WHERE id = ? LIMIT 1',
+    'SELECT qris_static, payment_provider, webhook_url, expiry_minutes, markup_type, markup_value FROM users WHERE id = ? LIMIT 1',
     [user.id]
   );
   const fresh = rows[0];
@@ -106,6 +116,7 @@ export async function PUT(req: Request) {
     qris_info: fresh?.qris_static ? validateQris(fresh.qris_static) : null,
     settings: {
       qris_static: fresh?.qris_static || '',
+      payment_provider: fresh?.payment_provider === 'dana' ? 'dana' : 'gopay',
       webhook_url: fresh?.webhook_url || '',
       expiry_minutes: Number(fresh?.expiry_minutes) || 15,
       markup_type: fresh?.markup_type === 'fixed' ? 'fixed' : 'percent',

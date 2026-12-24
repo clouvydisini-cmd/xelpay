@@ -155,7 +155,7 @@ export default function DashboardPage() {
         <h3>Buat transaksi</h3>
         {!settings.qris_static && (
           <div className="alert warn" style={{ marginBottom: 12 }}>
-            QRIS belum diatur. <Link href="/dashboard/settings/qris">Isi QRIS GoPay</Link> dulu.
+            QRIS belum diatur. <Link href="/dashboard/settings/qris">Isi QRIS GoPay / DANA</Link> dulu.
           </div>
         )}
         {formMsg && (

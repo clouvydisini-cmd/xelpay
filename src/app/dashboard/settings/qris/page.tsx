@@ -11,6 +11,7 @@ export default function QrisSettingsPage() {
   const [msg, setMsg] = useState<{ kind: 'ok' | 'danger'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [qris, setQris] = useState('');
+  const [provider, setProvider] = useState<'gopay' | 'dana'>('gopay');
   const [previewAmount, setPreviewAmount] = useState('');
   const [preview, setPreview] = useState<any>(null);
 
@@ -26,7 +27,10 @@ export default function QrisSettingsPage() {
     }
     setData(res.data);
     setError(null);
-    if (syncInputs) setQris(res.data.settings.qris_static || '');
+    if (syncInputs) {
+      setQris(res.data.settings.qris_static || '');
+      setProvider(res.data.settings.payment_provider === 'dana' ? 'dana' : 'gopay');
+    }
   }, []);
 
   useEffect(() => {
@@ -44,6 +48,22 @@ export default function QrisSettingsPage() {
     }
     setMsg({ kind: 'ok', text: okText });
     setPreview(null);
+    await load(false);
+  }
+
+  async function saveProvider() {
+    setMsg(null);
+    setBusy(true);
+    const res = await apiFetch('/api/merchant/settings', { method: 'PUT', json: { payment_provider: provider } });
+    setBusy(false);
+    if (!res.ok) {
+      setMsg({ kind: 'danger', text: errorMessage(res.data, 'Gagal menyimpan penyedia pembayaran.') });
+      return;
+    }
+    setMsg({
+      kind: 'ok',
+      text: `Penyedia disimpan: ${provider === 'dana' ? 'DANA' : 'GoPay Merchant'}. Buka app listener agar pilihan ini tersinkron.`,
+    });
     await load(false);
   }
 
@@ -88,7 +108,33 @@ export default function QrisSettingsPage() {
       {msg && <div className={`alert ${msg.kind === 'ok' ? 'ok' : 'danger'}`}>{msg.text}</div>}
 
       <div className="card">
-        <h3>QRIS statis GoPay Merchant</h3>
+        <h3>Penyedia pembayaran</h3>
+        <p className="small muted">
+          Pilih aplikasi yang menerima pembayaran QRIS Anda. App listener hanya membaca notifikasi dari aplikasi yang
+          dipilih.
+        </p>
+        <div className="input-row">
+          <select
+            value={provider}
+            onChange={(e) => setProvider(e.target.value === 'dana' ? 'dana' : 'gopay')}
+            aria-label="Penyedia pembayaran"
+            style={{ flex: '1 1 160px' }}
+          >
+            <option value="gopay">GoPay Merchant</option>
+            <option value="dana">DANA</option>
+          </select>
+          <button type="button" className="btn btn-primary" disabled={busy} onClick={saveProvider}>
+            Simpan
+          </button>
+        </div>
+        <p className="small muted" style={{ marginTop: 8, marginBottom: 0 }}>
+          GoPay Merchant: notifikasi dibaca dari isi teks (package disembunyikan). DANA: notifikasi dibaca dari package{' '}
+          <code>id.dana</code>.
+        </p>
+      </div>
+
+      <div className="card">
+        <h3>QRIS statis GoPay Merchant / DANA</h3>
         <p className="small muted">
           Tempel teks payload QRIS atau unggah foto QR. Data merchant tidak diubah; XelPay hanya menambah nominal dan
           menghitung ulang CRC.

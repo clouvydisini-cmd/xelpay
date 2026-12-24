@@ -49,6 +49,7 @@ export async function GET() {
     qris_info: user.qris_static ? validateQris(user.qris_static) : null,
     settings: {
       qris_static: user.qris_static || '',
+      payment_provider: user.payment_provider === 'dana' ? 'dana' : 'gopay',
       webhook_url: user.webhook_url || '',
       expiry_minutes: Number(user.expiry_minutes) || 15,
       markup_type: user.markup_type === 'fixed' ? 'fixed' : 'percent',

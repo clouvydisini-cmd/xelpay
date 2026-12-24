@@ -8,9 +8,10 @@ import android.service.notification.StatusBarNotification
 import java.util.concurrent.Executors
 
 /**
- * Membaca SEMUA notifikasi yang masuk, lalu memfilter berdasarkan isi teksnya.
- * Hanya notifikasi yang mengandung kata "pembayaran", "qris", dan "diterima"
- * (case-insensitive) yang diproses, lalu dikirim ke XelPay.
+ * Membaca notifikasi pembayaran sesuai penyedia pilihan user:
+ * - GoPay Merchant: package disembunyikan, jadi filter berdasarkan isi teks
+ *   yang mengandung kata "pembayaran", "qris", dan "diterima" (case-insensitive).
+ * - DANA: package terlihat "id.dana", jadi cukup deteksi dari package tersebut.
  *
  * Dijalankan sebagai layanan yang diikat sistem; KeepAliveService menjaga
  * proses tetap hidup 24 jam (walau app ditutup / layar sleep).
@@ -19,7 +20,9 @@ class PaymentNotificationListener : NotificationListenerService() {
     private val executor = Executors.newSingleThreadExecutor()
 
     companion object {
-        /** Kata wajib yang harus ada di teks notifikasi (case-insensitive). */
+        private const val PACKAGE_DANA = "id.dana"
+
+        /** Kata wajib untuk notifikasi GoPay Merchant (case-insensitive). */
         private val REQUIRED_WORDS = listOf(
             "pembayaran", "qris", "diterima"
         )
@@ -85,8 +88,15 @@ class PaymentNotificationListener : NotificationListenerService() {
             ?: extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()
             ?: return
 
-        val combined = ((title ?: "") + " " + body).lowercase()
-        if (REQUIRED_WORDS.any { !combined.contains(it) }) return
+        val provider = ListenerApi.provider(applicationContext)
+        if (provider == "dana") {
+            // DANA: package terlihat, cukup deteksi dari package id.dana.
+            if (pkg != PACKAGE_DANA) return
+        } else {
+            // GoPay Merchant: package disembunyikan, filter dari isi teks.
+            val combined = ((title ?: "") + " " + body).lowercase()
+            if (REQUIRED_WORDS.any { !combined.contains(it) }) return
+        }
 
         val amount = parseAmount("${title ?: ""} $body") ?: return
         val postedAt = sbn.postTime

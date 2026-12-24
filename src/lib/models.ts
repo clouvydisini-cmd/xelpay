@@ -20,6 +20,7 @@ export interface UserRow {
   plan_started_at: Date | null;
   plan_expires_at: Date | null;
   qris_static: string | null;
+  payment_provider: 'gopay' | 'dana';
   webhook_url: string | null;
   webhook_secret: string;
   api_key: string;

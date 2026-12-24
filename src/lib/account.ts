@@ -98,6 +98,7 @@ export async function accountPayload(user: UserRow) {
     name: user.name,
     role: user.role,
     status: user.status,
+    payment_provider: user.payment_provider === 'dana' ? 'dana' : 'gopay',
     ...summary,
   };
 }

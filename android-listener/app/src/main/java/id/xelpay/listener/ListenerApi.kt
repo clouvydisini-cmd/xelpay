@@ -12,6 +12,7 @@ data class AccountResult(
     val account: JSONObject?,
     val webLoginUrl: String?,
     val qrisReady: Boolean,
+    val provider: String,
     val message: String
 )
 
@@ -26,6 +27,12 @@ object ListenerApi {
 
     fun token(context: Context): String =
         prefs(context).getString("token", "").orEmpty().trim()
+
+    /** Penyedia pembayaran pilihan user: "gopay" atau "dana". */
+    fun provider(context: Context): String {
+        val value = prefs(context).getString("provider", "gopay").orEmpty().trim().lowercase()
+        return if (value == "dana") "dana" else "gopay"
+    }
 
     private fun request(
         method: String,
@@ -89,7 +96,7 @@ object ListenerApi {
         val base = baseUrl(context)
         val token = token(context)
         if (base.isEmpty() || token.isEmpty()) {
-            return AccountResult(false, null, null, false, "Belum login.")
+            return AccountResult(false, null, null, false, provider(context), "Belum login.")
         }
         return try {
             val (code, body) = request("GET", "$base/api/listener/account", null, token)
@@ -100,19 +107,23 @@ object ListenerApi {
             }
             val account = json?.optJSONObject("account")
             if (code in 200..299 && account != null) {
+                val providerValue = json.optString("payment_provider").ifEmpty {
+                    account.optString("payment_provider")
+                }
                 AccountResult(
                     true,
                     account,
                     json.optString("web_login_url").takeIf { it.isNotEmpty() },
                     json.optBoolean("qris_ready"),
+                    if (providerValue == "dana") "dana" else "gopay",
                     "ok"
                 )
             } else {
                 val message = json?.optString("error")?.takeIf { it.isNotEmpty() } ?: "HTTP $code"
-                AccountResult(false, null, null, false, message)
+                AccountResult(false, null, null, false, provider(context), message)
             }
         } catch (e: Exception) {
-            AccountResult(false, null, null, false, e.message ?: "Gagal terhubung ke server.")
+            AccountResult(false, null, null, false, provider(context), e.message ?: "Gagal terhubung ke server.")
         }
     }
 

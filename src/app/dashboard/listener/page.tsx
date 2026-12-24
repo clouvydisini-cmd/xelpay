@@ -62,11 +62,17 @@ export default function ListenerPage() {
       return;
     }
     setBusy(true);
-    const text = `Anda menerima Rp${nominal.toLocaleString('id-ID')} dari pembeli (tes)`;
+    const isDana = data.settings.payment_provider === 'dana';
+    const text = `Pembayaran QRIS diterima Rp${nominal.toLocaleString('id-ID')} dari pembeli (tes)`;
     const res = await apiFetch('/api/listener/notifications', {
       method: 'POST',
       headers: { Authorization: `Bearer ${data.settings.listener_token}` },
-      json: { amount: nominal, title: 'GoPay Merchant (tes)', text, package: 'com.gojek.gopaymerchant' },
+      json: {
+        amount: nominal,
+        title: isDana ? 'DANA (tes)' : 'GoPay Merchant (tes)',
+        text,
+        package: isDana ? 'id.dana' : 'com.gojek.gopaymerchant',
+      },
     });
     setBusy(false);
     if (!res.ok) {
@@ -127,13 +133,16 @@ export default function ListenerPage() {
         <ol className="plain-list small numbered">
           <li>
             Unduh APK dari halaman <Link href="/dashboard/download">Download App Listener</Link>, lalu pasang di HP yang
-            terpasang GoPay Merchant.
+            terpasang GoPay Merchant atau DANA (sesuai pilihan di Pengaturan → QRIS &amp; Toko).
           </li>
           <li>
             Buka app, isi URL <code>{origin}</code>, lalu login dengan email dan kata sandi akun XelPay. Token terisi
             otomatis.
           </li>
-          <li>Aktifkan akses notifikasi. App membaca semua notifikasi yang mengandung kata pembayaran, qris, dan diterima.</li>
+          <li>
+            Aktifkan akses notifikasi. Untuk GoPay Merchant, app membaca notifikasi yang mengandung kata pembayaran, qris,
+            dan diterima. Untuk DANA, app membaca notifikasi dari package <code>id.dana</code>.
+          </li>
         </ol>
       </div>
 

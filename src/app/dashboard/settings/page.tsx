@@ -6,7 +6,7 @@ const ITEMS = [
   {
     href: '/dashboard/settings/qris',
     title: 'QRIS & Toko',
-    sub: 'QRIS statis GoPay Merchant dan preview QR dinamis',
+    sub: 'Penyedia GoPay/DANA, QRIS statis, dan preview QR dinamis',
   },
   {
     href: '/dashboard/settings/payment',
