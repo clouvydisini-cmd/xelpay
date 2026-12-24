@@ -37,33 +37,20 @@ export default function QrisSettingsPage() {
     load(true);
   }, [load]);
 
-  async function saveQris(value: string, okText: string) {
+  async function saveAll(value: string, okText: string) {
     setMsg(null);
     setBusy(true);
-    const res = await apiFetch('/api/merchant/settings', { method: 'PUT', json: { qris_static: value } });
+    const res = await apiFetch('/api/merchant/settings', {
+      method: 'PUT',
+      json: { qris_static: value, payment_provider: provider },
+    });
     setBusy(false);
     if (!res.ok) {
-      setMsg({ kind: 'danger', text: errorMessage(res.data, 'Gagal menyimpan QRIS.') });
+      setMsg({ kind: 'danger', text: errorMessage(res.data, 'Gagal menyimpan pengaturan.') });
       return;
     }
     setMsg({ kind: 'ok', text: okText });
     setPreview(null);
-    await load(false);
-  }
-
-  async function saveProvider() {
-    setMsg(null);
-    setBusy(true);
-    const res = await apiFetch('/api/merchant/settings', { method: 'PUT', json: { payment_provider: provider } });
-    setBusy(false);
-    if (!res.ok) {
-      setMsg({ kind: 'danger', text: errorMessage(res.data, 'Gagal menyimpan penyedia pembayaran.') });
-      return;
-    }
-    setMsg({
-      kind: 'ok',
-      text: `Penyedia disimpan: ${provider === 'dana' ? 'DANA' : 'GoPay Merchant'}. Buka app listener agar pilihan ini tersinkron.`,
-    });
     await load(false);
   }
 
@@ -123,9 +110,6 @@ export default function QrisSettingsPage() {
             <option value="gopay">GoPay Merchant</option>
             <option value="dana">DANA</option>
           </select>
-          <button type="button" className="btn btn-primary" disabled={busy} onClick={saveProvider}>
-            Simpan
-          </button>
         </div>
         <p className="small muted" style={{ marginTop: 8, marginBottom: 0 }}>
           GoPay Merchant: notifikasi dibaca dari isi teks (package disembunyikan). DANA: notifikasi dibaca dari package{' '}
@@ -152,8 +136,18 @@ export default function QrisSettingsPage() {
           </div>
         )}
         <div className="actions" style={{ marginTop: 12 }}>
-          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => saveQris(qris, 'QRIS disimpan.')}>
-            {busy ? 'Menyimpan...' : 'Simpan QRIS'}
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={busy}
+            onClick={() =>
+              saveAll(
+                qris,
+                `Disimpan: QRIS dan penyedia ${provider === 'dana' ? 'DANA' : 'GoPay Merchant'}. Buka app listener agar pilihan ini tersinkron.`
+              )
+            }
+          >
+            {busy ? 'Menyimpan...' : 'Simpan QRIS & Penyedia'}
           </button>
           {data.settings.qris_static && (
             <button
@@ -162,7 +156,7 @@ export default function QrisSettingsPage() {
               disabled={busy}
               onClick={() => {
                 setQris('');
-                saveQris('', 'QRIS dihapus.');
+                saveAll('', 'QRIS dihapus.');
               }}
             >
               Hapus

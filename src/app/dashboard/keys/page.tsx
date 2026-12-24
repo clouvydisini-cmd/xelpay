@@ -110,6 +110,11 @@ export default function KeysPage() {
           Contoh: <code>curl -H &quot;X-API-Key: {settings.api_key.slice(0, 8)}...&quot;</code> ke{' '}
           <code>/api/v1/payments</code>.
         </p>
+        <div className="actions" style={{ marginTop: 12 }}>
+          <Link href="/docs" className="btn btn-ghost btn-sm">
+            Buka Dokumentasi API
+          </Link>
+        </div>
       </div>
 
       <div className="card">

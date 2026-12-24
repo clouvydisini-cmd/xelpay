@@ -580,7 +580,8 @@ textarea {
 }
 
 .page {
-  padding: 28px 0 60px;
+  padding-top: 28px;
+  padding-bottom: 60px;
 }
 
 .page-head {
@@ -1041,7 +1042,8 @@ textarea {
 }
 
 .page {
-  padding: 18px 0 40px;
+  padding-top: 18px;
+  padding-bottom: 40px;
 }
 
 .page-with-nav {
@@ -1657,4 +1659,180 @@ body {
 
 .table-wrap {
   overflow-x: auto;
+}
+
+/* ---------- Mobile: header aman dari notch + konten lebih rapat ---------- */
+
+html {
+  scroll-padding-top: calc(60px + env(safe-area-inset-top));
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+.site-header,
+.app-header {
+  top: 0;
+  padding-top: env(safe-area-inset-top);
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+
+  .container {
+    max-width: 480px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  h1 {
+    font-size: clamp(1.45rem, 6.2vw, 1.75rem);
+  }
+
+  h2 {
+    font-size: clamp(1.15rem, 5vw, 1.4rem);
+  }
+
+  h3 {
+    font-size: 1rem;
+  }
+
+  p {
+    margin-bottom: 0.6rem;
+  }
+
+  .hero {
+    padding: 28px 0 28px;
+  }
+
+  .section {
+    padding: 32px 0;
+  }
+
+  .section-head {
+    margin-bottom: 18px;
+  }
+
+  .card,
+  .card-flat {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .stack {
+    gap: 12px;
+  }
+
+  .stack-sm {
+    gap: 8px;
+  }
+
+  .page {
+    padding-top: 14px;
+    padding-bottom: 34px;
+  }
+
+  .page-with-nav {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  .page-head {
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+
+  .page-head h1 {
+    font-size: 1.3rem;
+  }
+
+  .auth-wrap {
+    padding: 16px 12px;
+  }
+
+  .auth-card {
+    padding: 18px;
+  }
+
+  .pay-wrap {
+    padding: 16px 12px 32px;
+  }
+
+  .pay-card {
+    padding: 16px;
+  }
+
+  .btn {
+    min-height: 40px;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  .btn-sm {
+    min-height: 34px;
+    font-size: 0.78rem;
+  }
+
+  .btn-block {
+    min-height: 44px;
+  }
+
+  .brand {
+    font-size: 1.02rem;
+    gap: 7px;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+
+  .item,
+  .menu-item,
+  .stat-card.compact {
+    padding: 12px;
+  }
+
+  .stat-grid {
+    gap: 8px;
+  }
+
+  .small {
+    font-size: 0.8rem;
+  }
+
+  .alert {
+    padding: 10px 12px;
+    font-size: 0.84rem;
+  }
+
+  .empty-box {
+    padding: 14px;
+  }
+
+  .theme-toggle {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.76rem;
+  }
+
+  .section-row {
+    margin-bottom: 8px;
+  }
+
+  .price {
+    font-size: 1.75rem;
+  }
+
+  .price-card {
+    padding: 18px;
+  }
+
+  .step {
+    padding: 16px;
+  }
 }
